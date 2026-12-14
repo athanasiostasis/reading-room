@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A short reading study about how typefaces change the way a paragraph feels.">
+  <meta name="theme-color" content="#fcfbff">
+  <title>Reading Room</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead shell">
+    <div class="wordmark"><img src="./mark.svg" width="32" height="32" alt="">Reading Room</div>
+    <span class="masthead-phase" id="phase"></span>
+  </header>
+
+  <main class="shell" id="main" tabindex="-1">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <h1 id="welcome-title" tabindex="-1">How does type change the way we read?</h1>
+      <p class="lede">Read ten passages in different typefaces and rank them.</p>
+      <div class="welcome-action">
+        <button type="button" class="button" data-action="practice" disabled>Start practice</button>
+        <span>About 10–15 minutes</span>
+      </div>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <noscript><p>Turn on JavaScript to take part in the study.</p></noscript>
+    </section>
+
+    <section class="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">How it works</h2>
+      <ol class="rule-list">
+        <li><span class="rule-number" aria-hidden="true">01</span><div><h3>Try a practice round</h3><p>Try the three-second countdown and the Stop button before the study starts.</p></div></li>
+        <li><span class="rule-number" aria-hidden="true">02</span><div><h3>Read at your usual pace</h3><p>Press Stop as soon as you finish each passage.</p></div></li>
+        <li><span class="rule-number" aria-hidden="true">03</span><div><h3>Rank the typefaces</h3><p>Move the sample lines into order, from your favorite to your least favorite.</p></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <div id="announcer" class="sr-only" role="status" aria-atomic="true"></div>
+</body>
+</html>
