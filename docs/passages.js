@@ -1,10 +1,10 @@
-export const edition = 1;
+export const edition = 3;
 export const practice = {
   font: 'literata',
   text: 'At the end of the lane, a wooden bench faced a small patch of grass. Someone had left a folded newspaper on the seat, held in place by a smooth stone. A dog stopped to sniff the grass before moving on with its owner. Across the lane, a shopkeeper wiped the front window and set a pot of yellow flowers by the door. By noon, the bench was warm enough to sit on without a coat.',
 };
 
-export const passages = [
+const originalPassages = [
   'On Saturday morning, Mara took the long way to the bakery. The shorter path went along a busy road, but the river path was quiet at that hour. A thin mist hung over the water, and two ducks drifted near the stone steps. By the time she reached the bakery, the first trays of bread had come out of the oven. She bought a warm loaf and carried it home in a paper bag.',
   'The town library kept a small garden behind its back door. A volunteer came every Tuesday to water the plants and brush the leaves off the path. On warm days, a few visitors took their books outside and sat under the shade of a pear tree. The librarian could see them from her desk near the window. When the weather turned cool, she brought the cushions inside and stacked them next to the returned books.',
   'A parcel arrived just before Leo left for work. He set it on the kitchen table, where it stayed until he came home that evening. Inside the box was a blue bowl wrapped in several sheets of brown paper. His aunt had found it in a shop near the coast and thought he might like it. He washed the bowl, filled it with apples, and moved it to the shelf above the kettle.',
@@ -16,3 +16,22 @@ export const passages = [
   'The morning market spread across the square in front of the old clock tower. Sellers unfolded their tables, set out their goods, and greeted the people in the next stall. A woman selling flowers kept a bucket of fresh water beneath her chair. When the wind picked up, she used a flat stone to hold down a stack of paper. By ten, the square was full of people carrying baskets and bags.',
   'At dusk, Owen stepped outside to bring in the dry towels. The air smelled of cut grass, and the sky above the houses had turned a soft pink. From the next garden, he heard someone calling a cat that had not come home for supper. He folded the towels over his arm and checked the gate before going inside. A few moments later, he saw the cat walk past the kitchen window.',
 ];
+
+export const passages = [
+  'On Saturday morning, Mara took the longer way to the bakery. The shorter path went along a crowded street, but the river path was peaceful at that hour. A thin mist hung over the water, and two ducks drifted near the granite steps. By the time she reached the bakery, the first trays of bread had come out of the oven. She bought a fresh loaf and carried it home in a paper bag.',
+  'The town library had a yard behind its back door. A helper came each day to water the plants and sweep the leaves off the path. On warm days, a few guests took their books out and sat in the shade of a pear tree. The librarian could see them from her desk near the door. When the weather turned cool, she brought the pillows inside and stacked them next to the returned books.',
+  'A small parcel arrived just before Leo left for work. He set it on the kitchen table, where it stayed until he came home that evening. Inside the box was a painted bowl wrapped in several sheets of brown paper. His aunt had found it in a market near the coast and thought he might like it. He washed the bowl, filled it with apples, and placed it on the shelf above the kettle.',
+  'When the rain stopped, the bus driver slid the front door aside and got out to stretch his legs. The stop was almost empty, with only a woman and her son waiting by the bench. The boy saw water run from the edge of the roof into a puddle. A few minutes later, the driver waved them aboard. They chose seats near the back, where the afternoon sun was beginning to warm the glass.',
+  'Outside the entrance to the park, a vendor offered peaches from the back of a delivery truck. He arranged the ripe fruit in shallow containers so it would not bruise. One customer asked how to tell when a fresh peach was ready to eat. The man handed her one and asked her to smell it near the stem. She bought four, tucked them into her bag, and ate the softest one on a bench.',
+  'Nina found a loose button on the floor beside the laundry basket. It matched the others on an old green coat that she had not worn since spring. She took the coat from the hall closet and found a short thread on its left sleeve. After dinner, she sat at the round table with a needle and a spool of thread. She fixed the button while the radio played softly in the next room.',
+  'Early in the afternoon, the ferry pulled away from the dock and turned toward the island. From the upper deck, a few passengers could see the white roofs along the shore. A child counted the boats tied up in the harbor until they grew too small to see. Her father pointed to a low hill on the island and told her about the path to the top. They planned to walk it after lunch.',
+  'A light glowed in the workshop at the end of the street. Inside, a carpenter laid two pieces of timber across a large table and checked that their edges lined up. He marked a corner with a pencil, then went to the shelf for a clamp. The scrape of a broom came from the shop next door. By the time the streetlights came on, he had assembled the frame and put his equipment away.',
+  'The town market spread across the square in front of the old clock tower. Sellers set up their tables, put out their goods, and said hi to folks in the next stall. A woman selling flowers kept a bucket of fresh water beneath her chair. When the wind picked up, she used a flat stone to hold down a stack of paper. By ten, the square was full of people carrying baskets and bags.',
+  'At dusk, Owen stepped outside to bring in the dry towels. The air smelled of mown grass, and the sky above the houses had turned a soft pink. From the next garden, he heard someone calling out to a cat that had not come home for supper. He folded the towels over his arm and checked the gate before going inside. A few moments later, he saw the cat walk past the kitchen window.',
+];
+
+export function passagesForEdition(studyEdition) {
+  if (studyEdition === 1 || studyEdition === 2) return originalPassages;
+  if (studyEdition === 3) return passages;
+  throw new Error(`Unknown study edition: ${studyEdition}`);
+}

@@ -1,4 +1,4 @@
-import { api, resultCode } from './study-requests.js';
+import { api, resultCode } from './study-requests.js?v=3';
 
 const main = document.querySelector('#main');
 const phaseLabel = document.querySelector('#phase');

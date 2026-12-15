@@ -1,12 +1,12 @@
-import { edition, practice } from './passages.js';
-import { fontIds } from './pages-fonts.js';
-import { encodeResult } from './result-code.js';
+import { practice } from './passages.js?v=3';
+import { edition, fontIds } from './pages-fonts.js?v=3';
+import { encodeResult } from './result-code.js?v=3';
 import {
   fontSets, readingRounds, referenceFont, referencePosition, roundCount, sessionIdPattern,
   spacingRoundsFor, validDuration, validOrder,
-} from './study-design.js';
+} from './study-design.js?v=3';
 
-const sets = fontSets(fontIds);
+const sets = fontSets(fontIds, edition);
 const storagePrefix = `reading-room-results-v1:${new URL('.', import.meta.url).pathname}:`;
 const requestedSet = new URLSearchParams(location.search).get('set');
 const validSet = requestedSet === null ||
@@ -37,7 +37,7 @@ function readCount(rows) {
 }
 
 function spacingRounds(state) {
-  return state.spacingStarted ? spacingRoundsFor(state.fonts, state.first.map(([time]) => time)) : [];
+  return state.spacingStarted ? spacingRoundsFor(state.fonts, state.first.map(([time]) => time), state.edition) : [];
 }
 
 function start(id) {
@@ -45,7 +45,7 @@ function start(id) {
     throw failure(400, 'The study session ID is invalid.');
   }
   const saved = load(id);
-  if (saved) return { id, rounds: readingRounds(saved.fonts) };
+  if (saved) return { id, rounds: readingRounds(saved.fonts, saved.edition) };
   const set = requestedSet === null ? 1 + Math.floor(Math.random() * sets.length) : Number(requestedSet);
   const fonts = [...sets[set - 1]];
   for (let i = fonts.length - 1; i > 0; i--) {
@@ -55,7 +55,7 @@ function start(id) {
   fonts.splice(referencePosition - 1, 0, referenceFont);
   save({ edition, id, set, fonts, startedAt: Date.now(), first: [], second: [], order: null,
     rankedAt: null, spacingStarted: false });
-  return { id, rounds: readingRounds(fonts) };
+  return { id, rounds: readingRounds(fonts, edition) };
 }
 
 function updateReading(state, readings, index, action, body) {
@@ -86,7 +86,7 @@ export async function api(path, body) {
   if (!state) throw failure(404, 'This study session was not found.');
   if (!stage) {
     return {
-      id, rounds: readingRounds(state.fonts), readCount: readCount(state.first),
+      id, rounds: readingRounds(state.fonts, state.edition), readCount: readCount(state.first),
       ranked: state.order !== null, spacingRounds: spacingRounds(state), spacingReadCount: readCount(state.second),
     };
   }
@@ -128,6 +128,6 @@ export function resultCode(id) {
   if (!state?.order || readCount(state.first) !== roundCount || readCount(state.second) !== roundCount) {
     throw failure(409, 'Finish the study to get your result code.');
   }
-  const { fonts, set, startedAt, rankedAt, first, order, second } = state;
-  return encodeResult({ edition, id, fonts, set, startedAt, rankedAt, first, order, second });
+  const { edition: savedEdition, fonts, set, startedAt, rankedAt, first, order, second } = state;
+  return encodeResult({ edition: savedEdition, id, fonts, set, startedAt, rankedAt, first, order, second });
 }

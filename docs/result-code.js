@@ -1,7 +1,6 @@
-import { edition } from './passages.js';
 import {
   fontSets, referenceFont, referencePosition, roundCount, sessionIdPattern, validDuration, validOrder,
-} from './study-design.js';
+} from './study-design.js?v=3';
 
 const prefix = 'RR1.';
 
@@ -16,7 +15,7 @@ const validReadings = readings => Array.isArray(readings) && readings.length ===
   readings.every(reading => Array.isArray(reading) && reading.length === 2 &&
     validDuration(reading[0]) && validTimestamp(reading[1]));
 
-export function decodeResult(code, ids) {
+export function decodeResult(code, fontsForEdition) {
   const source = code.trim();
   const encoded = source.slice(prefix.length);
   if (!source.startsWith(prefix) || source.length > 4096 || !/^[A-Za-z0-9_-]+$/.test(encoded)) {
@@ -30,9 +29,10 @@ export function decodeResult(code, ids) {
   } catch (error) {
     throw new Error('This result code is incomplete or damaged.', { cause: error });
   }
-  if (result?.edition !== edition) throw new Error('This result code is for a different study edition.');
+  const pool = fontsForEdition(result?.edition);
+  if (!pool) throw new Error('This result code is for a different study edition.');
   const { id, set, fonts, startedAt, rankedAt, first, order, second } = result;
-  const assigned = Number.isInteger(set) ? fontSets(ids)[set - 1] : undefined;
+  const assigned = Number.isInteger(set) ? fontSets(pool.map(font => font.id), result.edition)[set - 1] : undefined;
   if (typeof id !== 'string' || !sessionIdPattern.test(id) || !assigned ||
       !Array.isArray(fonts) || fonts.length !== roundCount || new Set(fonts).size !== roundCount ||
       fonts[referencePosition - 1] !== referenceFont ||
